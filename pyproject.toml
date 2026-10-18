@@ -1,6 +1,6 @@
 [build-system]
 requires = ["hatchling"]
-build-backend = "hatchling-build"
+build-backend = "hatchling.build"
 
 [project]
 name = "recon"
@@ -10,10 +10,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Mahdi" }]
-
-[project]
-name = "recon"
-version = "0.1.0"
 
 dependencies = [
     "pydantic>=2.6",
