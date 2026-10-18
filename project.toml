@@ -10,3 +10,63 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Mahdi" }]
+
+[project]
+name = "recon"
+version = "0.1.0"
+
+dependencies = [
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "pyyaml>=6.0",
+    "orjson>=3.9",
+    "rich>=13.7",
+    "typer>=0.12",
+    "aiosqlite>=0.20",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+mysql = ["aiomysql>=0.2"]
+postgres = ["asyncpg>=0.29"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "mypy>=1.9", "ruff>=0.4"]
+
+[project.scripts]
+recon = "recon.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["recon"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# A pragmatic, stable ruleset: correctness and common-bug lints, without the
+# opinionated style modernizers that would churn working, readable code.
+select = ["E", "F", "W", "B", "ASYNC"]
+ignore = [
+    "E501",     # line length handled by the formatter, not enforced hard
+    "B008",     # Typer uses function calls (Option/Argument) as arg defaults
+    "B023",     # demo modules use the cache-lambda pattern deliberately
+    "BLE001",   # broad except is intentional at degradation boundaries
+    "ASYNC230", # tiny local temp-file writes; not worth an aiofiles dependency
+    "ASYNC240", # same: small local os.path ops on temp files, not hot-path I/O
+    "ASYNC109", # run_tool's `timeout` is a deliberate, documented API parameter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B", "E402", "F811", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = false
+# Pydantic models and the plugin-registry pattern produce redefinition noise;
+# the lints that catch real bugs stay on.
+disable_error_code = ["no-redef"]
+plugins = ["pydantic.mypy"]
