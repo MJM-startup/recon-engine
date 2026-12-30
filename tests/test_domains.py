@@ -1,5 +1,14 @@
-from recon.utils.domains import *
 import pytest
+
+from recon.utils.domains import (
+    host_from_url,
+    is_in_scope,
+    is_ip_address,
+    is_valid_domain,
+    normalize_host,
+    normalize_target,
+    registrable_root,
+)
 
 
 def test_normalize_host_lowercases():
@@ -41,7 +50,7 @@ def test_is_valid_domain():
     assert is_valid_domain("example") is False
     assert is_valid_domain("example.com/") is False
     assert is_valid_domain("example.com:80") is False
-    assert is_valid_domain("...") is False 
+    assert is_valid_domain("...") is False
     assert is_valid_domain("exämple.com") is True
 
 def test_is_valid_domain_rejects_ips():
@@ -54,7 +63,7 @@ def test_is_valid_domain_rejects_ips():
 def test_is_ip_address():
 
     assert is_ip_address("192.168.1.1") is True
-    assert is_ip_address("127.0.0.1") is True  
+    assert is_ip_address("127.0.0.1") is True
 
 def test_is_ip_address_rejects_invalid_ips():
 

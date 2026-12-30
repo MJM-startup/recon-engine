@@ -29,10 +29,10 @@ def is_valid_domain(value: str) -> bool:
         host = normalize_host(value)
     except ValueError:
         return False
-    
+
     if is_ip_address(host):
         return False
-    
+
     return bool(_HOSTNAME_RE.match(host))
 
 def is_ip_address(value: str) -> bool:
@@ -59,7 +59,7 @@ def registrable_root(host: str) -> str:
     host = normalize_host(host)
     if is_ip_address(host):
         return host
-    
+
     result = _TLD_EXTRACTOR(host)
     root = result.top_domain_under_public_suffix
 

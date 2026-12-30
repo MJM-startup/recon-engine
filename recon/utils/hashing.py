@@ -5,7 +5,7 @@ from typing import Any
 
 import orjson
 
-_DIGEST_SIZE = 16 
+_DIGEST_SIZE = 16
 
 def digest(*parts: Any)->str :
     payload = orjson.dumps(list(parts),option=orjson.OPT_SORT_KEYS,default=str)
